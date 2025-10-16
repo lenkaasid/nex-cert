@@ -1,0 +1,246 @@
+
+/* Title */
+.ot-title {
+  font-size: 7.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin-bottom: 40px;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: "Arial Black", "Arial Bold", Arial, sans-serif;
+  background: linear-gradient(to bottom, rgb(8 42 123 / 35%) 30%, rgb(255 255 255 / 0%) 76%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Carousel */
+.ot-carousel {
+  width: 100%;
+  max-width: 1200px;
+  height: 350px;
+  position: relative;
+  perspective: 1000px;
+  margin-top: 80px;
+}
+
+.ot-track {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.ot-card {
+  position: absolute;
+  width: 280px;
+  height: 380px;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+}
+
+.ot-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Card states */
+.ot-card.ot-center {
+  z-index: 10;
+  transform: scale(1.1) translateZ(0);
+}
+
+.ot-card.ot-left-1 {
+  z-index: 5;
+  transform: translateX(-200px) scale(0.9) translateZ(-100px);
+  opacity: 0.9;
+  filter: grayscale(100%);
+}
+
+.ot-card.ot-left-2 {
+  z-index: 1;
+  transform: translateX(-400px) scale(0.8) translateZ(-300px);
+  opacity: 0.7;
+  filter: grayscale(100%);
+}
+
+.ot-card.ot-right-1 {
+  z-index: 5;
+  transform: translateX(200px) scale(0.9) translateZ(-100px);
+  opacity: 0.9;
+  filter: grayscale(100%);
+}
+
+.ot-card.ot-right-2 {
+  z-index: 1;
+  transform: translateX(400px) scale(0.8) translateZ(-300px);
+  opacity: 0.7;
+  filter: grayscale(100%);
+}
+
+.ot-card.ot-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Member info */
+.ot-member-info {
+  text-align: center;
+  margin-top: 40px;
+  transition: all 0.5s ease-out;
+}
+
+.ot-member-name {
+  color: rgb(8, 42, 123);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  position: relative;
+  display: inline-block;
+}
+
+.ot-member-name::before,
+.ot-member-name::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 100px;
+  height: 2px;
+  background: rgb(8, 42, 123);
+}
+
+.ot-member-name::before {
+  left: -120px;
+}
+
+.ot-member-name::after {
+  right: -120px;
+}
+
+.ot-member-role {
+  color: #848696;
+  font-size: 1.5rem;
+  font-weight: 500;
+  opacity: 0.8;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 10px 0;
+  margin-top: -15px;
+}
+
+/* Dots */
+.ot-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 60px;
+}
+
+.ot-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(8, 42, 123, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ot-dot.active {
+  background: rgb(8, 42, 123);
+  transform: scale(1.2);
+}
+
+/* Navigation Arrows */
+.ot-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(8, 42, 123, 0.6);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  transition: all 0.3s ease;
+  font-size: 1.5rem;
+  border: none;
+  outline: none;
+}
+
+.ot-nav:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.ot-left {
+  left: 20px;
+}
+
+.ot-right {
+  right: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ot-title {
+    font-size: 4.5rem;
+  }
+
+  .ot-card {
+    width: 200px;
+    height: 280px;
+  }
+
+  .ot-card.ot-left-2 {
+    transform: translateX(-250px) scale(0.8) translateZ(-300px);
+  }
+
+  .ot-card.ot-left-1 {
+    transform: translateX(-120px) scale(0.9) translateZ(-100px);
+  }
+
+  .ot-card.ot-right-1 {
+    transform: translateX(120px) scale(0.9) translateZ(-100px);
+  }
+
+  .ot-card.ot-right-2 {
+    transform: translateX(250px) scale(0.8) translateZ(-300px);
+  }
+
+  .ot-member-name {
+    font-size: 2rem;
+  }
+
+  .ot-member-role {
+    font-size: 1.2rem;
+  }
+
+  .ot-member-name::before,
+  .ot-member-name::after {
+    width: 50px;
+  }
+
+  .ot-member-name::before {
+    left: -70px;
+  }
+
+  .ot-member-name::after {
+    right: -70px;
+  }
+}
